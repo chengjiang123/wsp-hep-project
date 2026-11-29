@@ -182,7 +182,7 @@ a { color: var(--accent); }
     </figure>
 
     <h3 id="bridge">The recovered law in jet taggers</h3>
-    <p>The LLM writes the recovered Minkowski metric back into LorentzNet and L-GATr. Their rejection rises 1.4 to 3 times, and their output no longer changes under a common boost of jet and beams.</p>
+    <p>The LLM writes the recovered Minkowski metric back into LorentzNet and L-GATr, Lorentz-symmetric taggers in which a matrix <i>G</i> replaces the metric. Their rejection rises 1.4 to 3 times, and their output no longer changes under a common boost of jet and beams.</p>
     <div class="widget boost" id="boost">
       <div class="wbar">
         <span class="boostctl"><input type="range" id="yb" min="-1" max="1" step="0.01" value="0" aria-label="Boost rapidity"><output id="ybv">y = 0.00</output></span>
@@ -195,6 +195,16 @@ a { color: var(--accent); }
     <figure>
       <div class="fig"><img src="assets/fig_bridge.png" alt="Rejection at 30 percent signal efficiency and violation under a beam boost against labeled jets, for LorentzNet and L-GATr, without and with the law written by an LLM." loading="lazy" width="1464" height="1154"></div>
       <figcaption>LorentzNet (top) and L-GATr (bottom), without the law (gray) and after the LLM wrote it (blue).</figcaption>
+    </figure>
+    <p>To check that the LLM reads the law rather than copying it from the prompt, we let the LorentzNet twin learn <i>G</i> itself and show the LLM only this learned matrix, without the law or the name of the network. The models with stronger reasoning write the exact Minkowski metric every time. The law read in this way also helps networks that cannot find it by themselves: written into PELICAN, it raises the rejection three to sixteen times and reaches the published network from a thousand labels on, and a plain transformer improves two to eight times.</p>
+    <figure>
+      <div class="fig"><img src="assets/fig_transfer.png" alt="Rejection and violation under a beam boost against labeled jets for LorentzNet with the law read blind, and for PELICAN and a plain transformer with the law moved from LorentzNet, compared with the same networks without the law." loading="lazy" width="1437" height="1623"></div>
+      <figcaption>The law read blind from LorentzNet (top) and moved into PELICAN (middle) and a plain transformer (bottom). Gray: without the law.</figcaption>
+    </figure>
+    <p>The learned matrix gives slightly less weight to the momentum along the beam, which the beam direction would allow. The LLMs treat this as noise and write the Minkowski metric. Training PELICAN with a range of such matrices shows that they are right: rejection and validation loss both peak sharply at the Minkowski metric, so the LLM keeps the law and drops the noise around it.</p>
+    <figure>
+      <div class="fig"><img src="assets/fig_beam.png" alt="PELICAN rejection and validation loss against the anisotropy r of the metric, peaking at r equal to one, the Minkowski metric." loading="lazy" width="1400" height="560"></div>
+      <figcaption>PELICAN with <i>G</i> = diag(−1, r, r, 1); r = 1 is the Minkowski metric. Orange: the value of r learned by LorentzNet.</figcaption>
     </figure>
 
     <h3 id="more">Further applications</h3>
