@@ -208,11 +208,11 @@ a { color: var(--accent); }
     </figure>
 
     <h3 id="more">Further applications</h3>
-    <p>For a K<sup>0</sup><sub>S</sub> selection and a toy diphoton resonance search, LLM-encoded cuts act as a prior worth several times the labeled data, and direct edits match black-box optimizers with far fewer evaluations. For heavy-ion jets, an edit improves the momentum resolution without a fragmentation bias.</p>
-    <div class="fig" style="margin:20px 0 8px"><img src="assets/fig_prior.png" alt="Ratio of the best model started from LLM-encoded weights to the best model without them, against the number of labels, for a K0S selection and a toy diphoton resonance search." loading="lazy" width="1524" height="603"></div>
+    <p>For a K<sup>0</sup><sub>S</sub> selection, LLM-encoded cuts act as a prior worth several times the labeled data, and direct edits match black-box optimizers with far fewer evaluations. For heavy-ion jets, an edit improves the momentum resolution without a fragmentation bias.</p>
+    <div class="fig" style="margin:20px 0 8px"><img src="assets/fig_prior.png" alt="Ratio of the best model started from LLM-encoded cuts to the best model without them, against the number of labels, for the K0S selection." loading="lazy" width="1524" height="584"></div>
     <figure style="margin-top:12px">
       <div class="fig"><img src="assets/fig_edit_search.png" alt="Test background rejection against the number of evaluations, for LLM edits and for CMA-ES, TPE and random search." loading="lazy" width="1877" height="867"></div>
-      <figcaption>Top: the best model started from encoded weights divided by the best model without them, on the same labels, for the K<sup>0</sup><sub>S</sub> selection (rejection at 95% signal efficiency) and a toy search for a 60 GeV diphoton resonance, whose encoded network is a mass window set by the photon resolution plus four kinematic cuts (rejection at 70%). Above one, the encoded weights win. Bottom: LLM edits against CMA-ES, TPE and random search on K<sup>0</sup><sub>S</sub>.</figcaption>
+      <figcaption>Top: the best K<sup>0</sup><sub>S</sub> selection started from LLM-encoded cuts divided by the best one without them, on the same labels; background rejection at 95% signal efficiency (left) and 1 &minus; AUC (right). Above one, the encoded cuts win. Bottom: LLM edits against CMA-ES, TPE and random search on K<sup>0</sup><sub>S</sub>.</figcaption>
     </figure>
   </section>
 
