@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weight-Space Programming for HEP/NP</title>
-<meta name="description" content="Physics-shaped weight-space programming: a large language model edits and encodes physics directly in the weights of neural networks for high energy and nuclear physics.">
+<meta name="description" content="Physics-shaped weight-space programming: a large language model edits, encodes and extracts physics directly in the weights of neural networks for high energy and nuclear physics.">
 <meta property="og:title" content="Weight-Space Programming with Large Language Models for High Energy and Nuclear Physics">
-<meta property="og:description" content="An LLM edits pretrained jet taggers without gradients and encodes physics into network weights as an inductive bias.">
+<meta property="og:description" content="An LLM edits pretrained jet taggers without gradients, encodes physics as an inductive bias, reads laws from trained weights and writes a recovered symmetry back into taggers.">
 <meta property="og:image" content="assets/overview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,17 +116,17 @@ a { color: var(--accent); }
   </header>
 
   <div class="teaser">
-    <canvas id="hero" aria-label="Animation: particles of a jet stream into a physics-shaped network while an LLM edits and encodes its weights."></canvas>
+    <canvas id="hero" aria-label="Animation: particles of a jet stream into a physics-shaped network while an LLM edits, encodes, extracts and writes back its weights."></canvas>
     <p><span id="opnav"></span><br><span id="opcap"></span></p>
   </div>
 
   <section id="abstract">
     <h2>Abstract</h2>
-    <p>The neural networks used in high energy and nuclear physics are trained almost entirely by gradient descent, and physics knowledge reaches their weights only indirectly, through features, architectures or labels. Weight-space programming (WSP) offers an alternative to standard neural network training by letting a large language model (LLM) write and edit network weights directly. Here we introduce <em>physics-shaped</em> WSP, where the LLM targets weights with an explicit physical meaning, edits them without gradient steps and encodes physics knowledge into them as an inductive bias.</p>
-    <p>For top tagging with limited labeled data, directly editing pretrained taggers outperforms fine-tuning on those labels by up to an order of magnitude in background rejection. The same operations carry over to a cut-based particle selection and to jet reconstruction in heavy-ion collisions. Together, these results show that weight space programming can serve as a direct bridge between domain physics and learned models.</p>
+    <p>The neural networks used in high energy and nuclear physics are trained almost entirely by gradient descent, and physics knowledge reaches their weights only indirectly, through features, architectures or labels. Weight-space programming (WSP), in which a large language model (LLM) writes and edits network weights directly, has recently emerged as an alternative to training. In this work, we introduce <em>physics-shaped</em> WSP, in which the LLM works on weights that have an explicit physical meaning. The LLM can edit these weights without gradient steps, encode physics knowledge into them as an inductive bias, and extract governing laws from them after training.</p>
+    <p>For top tagging with limited labeled data, a direct edit of pretrained taggers with no gradient step surpasses fine-tuning on the same data, by up to an order of magnitude in background rejection. We further show that the LLM can recover physical laws from trained weights. Writing a recovered symmetry law back into jet taggers that lack it restores the symmetry and raises their background rejection up to threefold. The same operations carry over to a cut-based particle selection and to jet reconstruction in heavy-ion collisions. These results establish weight space as a practical interface between physics knowledge and learned models.</p>
     <figure>
-      <div class="fig"><img src="assets/overview.png" alt="Diagram: an LLM encodes physics into a physics-shaped network built from soft cuts and smooth responses, and edits its weights directly; gradient training on labeled data can start from the encoded weights." width="2712" height="1124"></div>
-      <figcaption>Physics-shaped WSP: the network is built from soft cuts and smooth responses, so every weight has a physical meaning. The LLM encodes physics into the weights and edits them without gradient steps.</figcaption>
+      <div class="fig"><img src="assets/overview.png" alt="Diagram: an LLM encodes physics into a physics-shaped network built from soft cuts, smooth responses and quadratic forms, edits its weights, and extracts laws from it; gradient training on labeled data can start from the encoded weights." width="1886" height="774"></div>
+      <figcaption>Physics-shaped WSP: the network is built from soft cuts, smooth responses and quadratic forms, so every weight has a physical meaning.</figcaption>
     </figure>
   </section>
 
@@ -154,6 +154,57 @@ a { color: var(--accent); }
     <figure>
       <div class="fig"><img src="assets/part_jet_pairs.png" alt="Pair interactions inside one real top jet: the pretrained pair network and heads encoded by Opus and Llama 4 from physics alone." loading="lazy" width="1914" height="933"></div>
       <figcaption>Pair interactions inside one top jet: pretrained on 10⁸ jets, and written by Opus and by Llama 4.</figcaption>
+    </figure>
+
+    <h3 id="extract">Laws recovered from trained weights</h3>
+    <p>From the weights alone, the LLM states the law a small network has learned, including unphysical laws that cannot be recalled from textbooks.</p>
+    <div class="widget" id="gw">
+      <div class="wbar">
+        <span class="lbl">Network trained on m<sub>12</sub><sup>2</sup></span>
+        <button type="button" class="wbtn" data-replay>Replay</button>
+      </div>
+      <div class="gwrap">
+        <svg id="gSvg" viewBox="0 0 320 320" role="img" aria-label="The 8 by 8 matrix G over the energies and momenta of two particles, evolving from random values to the Minkowski metric on p1 plus p2."></svg>
+        <div class="reading">
+          <div id="gPhase" style="color:var(--muted)">training</div>
+          <div class="prog"><i id="gProg"></i></div>
+          <div class="readout" id="gRead"></div>
+        </div>
+      </div>
+    </div>
+    <figure>
+      <div class="fig"><img src="assets/laws_compact.png" alt="The quadratic form of a trained network matching the Minkowski metric, the missing strangeness term, and the hidden laws recovered against labels." loading="lazy" width="1726" height="681"></div>
+      <figcaption>(a) The Minkowski metric in the weights. (b) No strangeness term. (c) Laws recovered from weights (solid) and by symbolic regression (hatched).</figcaption>
+    </figure>
+    <figure>
+      <div class="fig"><img src="assets/fig_coverage.png" alt="Fraction of 65 hidden laws recovered by three LLMs reading weights and by PySR and Operon fitting the data, against the number of labels." loading="lazy" width="1415" height="1090"></div>
+      <figcaption>Blind benchmark of 65 hidden laws: LLMs reading the weights against symbolic regression on the labels.</figcaption>
+    </figure>
+
+    <h3 id="bridge">The recovered law in jet taggers</h3>
+    <p>The LLM writes the recovered Minkowski metric back into LorentzNet and L-GATr, Lorentz-symmetric taggers in which a matrix <i>G</i> replaces the metric. Their rejection rises 1.4 to 3 times, and their output no longer changes under a common boost of jet and beams.</p>
+    <div class="widget boost" id="boost">
+      <div class="wbar">
+        <span class="boostctl"><input type="range" id="yb" min="-1" max="1" step="0.01" value="0" aria-label="Boost rapidity"><output id="ybv">y = 0.00</output></span>
+        <button type="button" class="wbtn" id="ybplay">Pause</button>
+      </div>
+      <canvas id="boostCv" aria-label="Left: a toy jet and the two beam directions in the x–z plane, boosted along the beam. Right: the score of a toy tagger against the boost rapidity, drifting with the Euclidean product and flat with the Minkowski metric."></canvas>
+      <div class="meters"><span class="eu">Euclidean <b id="mEu">0.600</b></span><span class="mk">Minkowski <b id="mMk">0.600</b></span></div>
+      <p class="wnote">Toy score from inner products of particle and beam four-vectors, not the trained taggers.</p>
+    </div>
+    <figure>
+      <div class="fig"><img src="assets/fig_bridge.png" alt="Rejection at 30 percent signal efficiency and violation under a beam boost against labeled jets, for LorentzNet and L-GATr, without and with the law written by an LLM." loading="lazy" width="1464" height="1154"></div>
+      <figcaption>LorentzNet (top) and L-GATr (bottom), without the law (gray) and after the LLM wrote it (blue).</figcaption>
+    </figure>
+    <p>To check that the LLM reads the law rather than copying it from the prompt, we let the LorentzNet twin learn <i>G</i> itself and show the LLM only this learned matrix, without the law or the name of the network. The models with stronger reasoning write the exact Minkowski metric every time. The law read in this way also helps networks that cannot find it by themselves: written into PELICAN, it raises the rejection three to sixteen times and reaches the published network from a thousand labels on, and a plain transformer improves two to eight times.</p>
+    <figure>
+      <div class="fig"><img src="assets/fig_transfer.png" alt="Rejection and violation under a beam boost against labeled jets for LorentzNet with the law read blind, and for PELICAN and a plain transformer with the law moved from LorentzNet, compared with the same networks without the law." loading="lazy" width="1437" height="1623"></div>
+      <figcaption>The law read blind from LorentzNet (top) and moved into PELICAN (middle) and a plain transformer (bottom). Gray: without the law.</figcaption>
+    </figure>
+    <p>The learned matrix gives slightly less weight to the momentum along the beam, which the beam direction would allow. The LLMs treat this as noise and write the Minkowski metric. Training PELICAN with a range of such matrices shows that they are right: rejection and validation loss both peak sharply at the Minkowski metric, so the LLM keeps the law and drops the noise around it.</p>
+    <figure>
+      <div class="fig"><img src="assets/fig_beam.png" alt="PELICAN rejection and validation loss against the anisotropy r of the metric, peaking at r equal to one, the Minkowski metric." loading="lazy" width="1400" height="560"></div>
+      <figcaption>PELICAN with <i>G</i> = diag(−1, r, r, 1); r = 1 is the Minkowski metric. Orange: the value of r learned by LorentzNet.</figcaption>
     </figure>
 
     <h3 id="more">Further applications</h3>
@@ -220,7 +271,9 @@ function onVisible(el, fn, once) {
   var nav = document.getElementById('opnav'), cap = document.getElementById('opcap');
   var STEPS = [
     { op: 'Edit', col: 'edit', cap: 'The LLM rebuilds the output layer of a pretrained tagger from its class rows, with no gradient step.', tgt: 'out', dir: 1 },
-    { op: 'Encode', col: 'encode', cap: 'The LLM writes the pair interaction of a transformer from physics alone, before any training.', tgt: 'l0', dir: 1 }
+    { op: 'Encode', col: 'encode', cap: 'The LLM writes the pair interaction of a transformer from physics alone, before any training.', tgt: 'l0', dir: 1 },
+    { op: 'Extract', col: 'extract', cap: 'The LLM reads the law a trained network has learned from its weights.', tgt: 'quad', dir: -1 },
+    { op: 'Write back', col: 'law', cap: 'The LLM writes the recovered law into taggers that lack it.', tgt: 'all', dir: 1 }
   ];
   var W, H, dpr, nodes = [], edges = [], parts = [], sigs = [], pulses = [], O, LLM, step = 0, stepT = 0, last = 0, running = false, spawnAcc = 0, pulseAcc = 0, outGlow = 0;
   var rnd = mulberry(7), btns = [];
@@ -241,7 +294,7 @@ function onVisible(el, fn, once) {
     var narrow = W < 560;
     O = { x: W * (narrow ? 0.07 : 0.08), y: H * 0.62 };
     var xs = narrow ? [0.44, 0.63, 0.82] : [0.42, 0.56, 0.70];
-    var counts = [4, 3, 1], kinds = [['cut', 'smooth', 'smooth', 'cut'], ['smooth', 'cut', 'smooth'], ['out']];
+    var counts = [4, 3, 1], kinds = [['cut', 'smooth', 'quad', 'cut'], ['quad', 'cut', 'smooth'], ['out']];
     var r = narrow ? 11 : 14, gap = H * 0.15;
     nodes = []; edges = [];
     var layers = [];
@@ -500,6 +553,151 @@ function onVisible(el, fn, once) {
   listeners.push(function () { build(); render(1); });
   if (reduce) { play('wsp'); return; }
   onVisible(root, function (v) { if (v) sequence(); }, true);
+})();
+
+/* ---------- quadratic-form widget ---------- */
+(function gWidget() {
+  var root = document.getElementById('gw'), svg = document.getElementById('gSvg'), prog = document.getElementById('gProg'), read = document.getElementById('gRead'), phase = document.getElementById('gPhase');
+  var NS = 'http://www.w3.org/2000/svg', N = 8, x0 = 56, y0 = 40, cs = 31;
+  var LAB = ['E₁', 'px₁', 'py₁', 'pz₁', 'E₂', 'px₂', 'py₂', 'pz₂'];
+  var target = [], cells = [], noise = [], drift = [];
+  for (var i = 0; i < N; i++) { target.push([]); for (var j = 0; j < N; j++) target[i].push(i % 4 === j % 4 ? (i % 4 === 0 ? 1 : -1) : 0); }
+  function el(tag, a, txt) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+  function build() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    cells = [];
+    var f = 'font-family:Inter,system-ui,sans-serif;font-size:11.5px;fill:' + C.muted;
+    for (var i = 0; i < N; i++) {
+      el('text', { x: x0 - 6, y: y0 + i * cs + cs * 0.65, 'text-anchor': 'end', style: f }, LAB[i]);
+      el('text', { x: x0 + i * cs + cs / 2, y: y0 - 8, 'text-anchor': 'middle', style: f }, LAB[i]);
+      cells.push([]);
+      for (var j = 0; j < N; j++) cells[i].push(el('rect', { x: x0 + j * cs + 1, y: y0 + i * cs + 1, width: cs - 2, height: cs - 2, rx: 2 }));
+    }
+    el('line', { x1: x0 + 4 * cs, x2: x0 + 4 * cs, y1: y0 - 2, y2: y0 + 8 * cs + 2, stroke: C.muted, 'stroke-dasharray': '3 3' });
+    el('line', { y1: y0 + 4 * cs, y2: y0 + 4 * cs, x1: x0 - 2, x2: x0 + 8 * cs + 2, stroke: C.muted, 'stroke-dasharray': '3 3' });
+    el('text', { x: x0 + 4 * cs, y: y0 + 8 * cs + 22, 'text-anchor': 'middle', style: 'font-family:JetBrains Mono,monospace;font-size:12px;fill:' + C.ink }, 'G');
+  }
+  function paint(e) {
+    for (var i = 0; i < N; i++) for (var j = 0; j < N; j++) {
+      var v = Math.max(-1, Math.min(1, (1 - e) * noise[i][j] + e * target[i][j]));
+      cells[i][j].setAttribute('fill', v >= 0 ? rgba(C.encode, 0.06 + 0.88 * v) : rgba(C.extract, 0.06 + 0.88 * -v));
+    }
+  }
+  var r = mulberry(5);
+  function reseed() {
+    noise = []; drift = [];
+    for (var i = 0; i < N; i++) { noise.push([]); drift.push([]); for (var j = 0; j < N; j++) { noise[i].push(0); drift[i].push(0); } }
+    for (i = 0; i < N; i++) for (j = i; j < N; j++) { var v = gauss(r) * 0.55; noise[i][j] = noise[j][i] = v; var d = gauss(r); drift[i][j] = drift[j][i] = d; }
+  }
+  var LINES = [
+    ['', 'E₁, E₂: +1.  px, py, pz: −1.'],
+    ['', 'Both particles share one block.'],
+    ['hl', 'y = (E₁+E₂)² − |𝐩₁+𝐩₂|² = m₁₂²']
+  ];
+  function showLines() {
+    read.innerHTML = '';
+    LINES.forEach(function (l) { var s = document.createElement('div'); if (l[0]) s.className = l[0]; s.textContent = l[1]; read.appendChild(s); });
+  }
+  var raf = 0;
+  function run() {
+    cancelAnimationFrame(raf); reseed(); read.innerHTML = ''; read.style.opacity = 0;
+    if (reduce) { paint(1); prog.style.width = '100%'; phase.textContent = 'LLM reading of the weights'; showLines(); read.style.opacity = 1; return; }
+    phase.textContent = 'training';
+    var t0 = performance.now();
+    (function f(t) {
+      var p = Math.min(1, (t - t0) / 3600);
+      for (var i = 0; i < N; i++) for (var j = i; j < N; j++) { noise[i][j] += drift[i][j] * 0.004 * Math.sin(t / 400 + i + j); noise[j][i] = noise[i][j]; }
+      paint(ease(p)); prog.style.width = (p * 100) + '%';
+      if (p < 1) raf = requestAnimationFrame(f);
+      else { phase.textContent = 'LLM reading of the weights'; showLines(); requestAnimationFrame(function () { read.style.opacity = 1; }); }
+    })(t0);
+  }
+  build(); reseed(); paint(reduce ? 1 : 0);
+  root.querySelector('[data-replay]').addEventListener('click', run);
+  listeners.push(function () { build(); paint(1); });
+  onVisible(root, function (v) { if (v) run(); }, true);
+})();
+
+/* ---------- boost widget ---------- */
+(function boostWidget() {
+  var cv = document.getElementById('boostCv'), ctx = cv.getContext('2d');
+  var slider = document.getElementById('yb'), out = document.getElementById('ybv'), btn = document.getElementById('ybplay');
+  var mEu = document.getElementById('mEu'), mMk = document.getElementById('mMk');
+  var r = mulberry(21), LAM = 10, P = [];
+  for (var i = 0; i < 18; i++) {
+    var pt = 500 * (-Math.log(r() || 1e-6)) / 18, eta = 0.6 + gauss(r) * 0.14, phi = gauss(r) * 0.14;
+    P.push([pt * Math.cosh(eta), pt * Math.cos(phi), pt * Math.sin(phi), pt * Math.sinh(eta)]);
+  }
+  var BP = [LAM, 0, 0, LAM], BM = [LAM, 0, 0, -LAM];
+  function boost(v, y) { var c = Math.cosh(y), s = Math.sinh(y); return [c * v[0] + s * v[3], v[1], v[2], s * v[0] + c * v[3]]; }
+  function dot(a, b, mk) { return mk ? a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3] : a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]; }
+  function raw(y, mk) {
+    var Q = P.map(function (p) { return boost(p, y); }), bp = boost(BP, y), bm = boost(BM, y), s = 0, n = 0;
+    for (var i = 0; i < Q.length; i++) for (var j = i + 1; j < Q.length; j++) { s += Math.log(1 + Math.abs(dot(Q[i], Q[j], mk)) / (LAM * LAM)); n++; }
+    var a = 0, b = 0;
+    Q.forEach(function (q) { a += Math.log(Math.abs(dot(q, bp, mk)) / (LAM * LAM)); b += Math.log(Math.abs(dot(q, bm, mk)) / (LAM * LAM)); });
+    return s / n + 0.35 * a / Q.length - 0.2 * b / Q.length;
+  }
+  var e0 = raw(0, false), m0 = raw(0, true), K = 1;
+  (function () { var mx = 0; for (var y = -1; y <= 1.0001; y += 0.05) mx = Math.max(mx, Math.abs(raw(y, false) - e0)); K = 2.2 / mx; })();
+  function score(y, mk) { var d = raw(y, mk) - (mk ? m0 : e0); return 1 / (1 + Math.exp(-(0.405 + K * d))); }
+  var curveE = [], curveM = [];
+  for (var y = -1; y <= 1.0001; y += 0.02) { curveE.push([y, score(y, false)]); curveM.push([y, score(y, true)]); }
+  var vmax = 0; [-1, 1].forEach(function (yy) { P.forEach(function (p) { var q = boost(p, yy); vmax = Math.max(vmax, Math.hypot(q[1], q[3])); }); });
+  var W, H, dpr, yb = 0, playing = !reduce, running = false, t0 = performance.now();
+  function layout() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function arrow(x0, y0, x1, y1, col, w) {
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    var a = Math.atan2(y1 - y0, x1 - x0), h = 4 + w * 1.5, len = Math.hypot(x1 - x0, y1 - y0); if (len < 3) return;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - h * Math.cos(a - 0.4), y1 - h * Math.sin(a - 0.4)); ctx.lineTo(x1 - h * Math.cos(a + 0.4), y1 - h * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    var narrow = W < 600, pad = 14;
+    var A = narrow ? { x: pad, y: 8, w: W - 2 * pad, h: H * 0.5 - 16 } : { x: pad, y: 8, w: W * 0.5 - 2 * pad, h: H - 16 };
+    var B = narrow ? { x: pad + 34, y: H * 0.5 + 18, w: W - 2 * pad - 40, h: H * 0.5 - 60 } : { x: W * 0.5 + 40, y: 22, w: W * 0.5 - 60, h: H - 66 };
+    ctx.font = '500 12px Inter, system-ui, sans-serif'; ctx.textAlign = 'left';
+    var cx = A.x + A.w * 0.5, cy = A.y + A.h * 0.62, R = Math.min(A.w * 0.46, A.h * 0.56);
+    ctx.fillStyle = C.muted; ctx.fillText('jet and beams, x–z plane', A.x, A.y + 12);
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(A.x, cy); ctx.lineTo(A.x + A.w, cy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.textAlign = 'right'; ctx.fillText('z', A.x + A.w, cy + 16); ctx.textAlign = 'left';
+    var bl = R * 0.42;
+    arrow(cx, cy, cx + bl * Math.exp(yb), cy, C.gray, 2.2);
+    arrow(cx, cy, cx - bl * Math.exp(-yb), cy, C.gray, 2.2);
+    ctx.fillStyle = C.gray; ctx.fillText('beams', cx - bl * Math.exp(-yb), cy + 16);
+    P.forEach(function (p) {
+      var q = boost(p, yb), m = Math.hypot(q[1], q[3]), Lq = R * 1.05 * Math.sqrt(m / vmax);
+      arrow(cx, cy, cx + q[3] / m * Lq, cy - q[1] / m * Lq, rgba(C.law, 0.85), 1.5);
+    });
+    ctx.beginPath(); ctx.arc(cx, cy, 3.5, 0, 7); ctx.fillStyle = C.ink; ctx.fill();
+    function X(y) { return B.x + (y + 1) / 2 * B.w; } function Y(s) { return B.y + (1 - s) * B.h; }
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1;
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (s) { ctx.beginPath(); ctx.moveTo(B.x, Y(s)); ctx.lineTo(B.x + B.w, Y(s)); ctx.stroke(); });
+    ctx.fillStyle = C.muted; ctx.textAlign = 'right';
+    [0, 0.5, 1].forEach(function (s) { ctx.fillText(s.toFixed(1), B.x - 6, Y(s) + 4); });
+    ctx.textAlign = 'center';
+    [-1, -0.5, 0, 0.5, 1].forEach(function (y) { ctx.fillText(y, X(y), B.y + B.h + 16); });
+    ctx.fillText('boost rapidity y', B.x + B.w / 2, B.y + B.h + 32);
+    ctx.save(); ctx.translate(B.x - 30, B.y + B.h / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('score', 0, 0); ctx.restore();
+    function curve(pts, col) { ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.beginPath(); pts.forEach(function (p, i) { i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1])); }); ctx.stroke(); }
+    curve(curveE, C.gray); curve(curveM, C.extract);
+    var se = score(yb, false), sm = score(yb, true);
+    [[se, C.gray], [sm, C.extract]].forEach(function (o) { ctx.beginPath(); ctx.arc(X(yb), Y(o[0]), 5, 0, 7); ctx.fillStyle = C.surface; ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = o[1]; ctx.stroke(); });
+    mEu.textContent = se.toFixed(3); mMk.textContent = sm.toFixed(3);
+    out.textContent = 'y = ' + (yb >= 0 ? '+' : '−') + Math.abs(yb).toFixed(2);
+  }
+  function frame(t) {
+    if (!running) return;
+    if (playing) { yb = 0.85 * Math.sin((t - t0) / 1300); slider.value = yb; }
+    draw(); requestAnimationFrame(frame);
+  }
+  slider.addEventListener('input', function () { playing = false; btn.textContent = 'Play'; yb = +slider.value; draw(); });
+  btn.addEventListener('click', function () { playing = !playing; btn.textContent = playing ? 'Pause' : 'Play'; if (playing) t0 = performance.now() - Math.asin(Math.max(-1, Math.min(1, yb / 0.85))) * 1300; });
+  if (reduce) { btn.textContent = 'Play'; yb = 0.5; slider.value = 0.5; }
+  layout(); draw();
+  window.addEventListener('resize', function () { layout(); draw(); });
+  listeners.push(draw);
+  onVisible(cv, function (v) { if (v && !running) { running = true; requestAnimationFrame(frame); } else if (!v) running = false; });
 })();
 
 document.getElementById('copy').addEventListener('click', function () {
